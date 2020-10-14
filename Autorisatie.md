@@ -101,9 +101,9 @@ Het voorbeeld hierboven kan op minstens vier manieren worden geïnterpreteerd (K
 - Een user met scope `LEVEL/A` en `LEVEL/B' mag alle velden van tabel `bouwblokken` zien, behalve `beginGeldigheid`. 
 - Een user met scope `LEVEL/A`, `LEVEL/B` en LEVEL/C` mag veld `beginGeldigheid` zien.
 
-Met *OF-OF* wordt dus bedoelt dat een `LEVEL/B` scope gebruikt kan worden zonder `LEVEL/A`; met *EN-EN* heb je in dit voorbeeld niets aan een `LEVEL/B` zonder ook `LEVEL/A` te hebben.
+Met *OF-OF* wordt dus bedoeld dat een `LEVEL/B` scope gebruikt kan worden zonder `LEVEL/A`; met *EN-EN* heb je in dit voorbeeld niets aan een `LEVEL/B` zonder ook `LEVEL/A` te hebben.
 
-Met *inclusief* wordt bedoelt dat in dit voorbeeld `LEVEL/A` ook toegang behoudt tot lagere niveaus, zoals bijv. veld `beginGeldigheid`, ook al heeft dat veld op dat niveau een andere scope.
+Met *inclusief* wordt bedoeld dat in dit voorbeeld `LEVEL/A` ook toegang behoudt tot lagere niveaus, zoals bijv. veld `beginGeldigheid`, ook al heeft dat veld op dat niveau een andere scope.
 
 
 
