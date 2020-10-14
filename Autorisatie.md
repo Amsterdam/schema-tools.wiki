@@ -80,12 +80,41 @@ Scope `LEVEL/A` heeft dataset level autorisatie op `gebieden`, scope `LEVEL/B` h
 
 Met autorisatie wordt lees permissie bedoeld. Uitbreiding hierop kan door middel van een profile.
 
-Het voorbeeld hierboven kan op de volgende manieren worden geïnterpreteerd (KEUZE MAKEN):
-### hierarchisch model
-`LEVEL/A` mag alles uit de dataset `gebieden` zien. `LEVEL/B' mag alle velden van tabel `bouwblokken` zien. `LEVEL/C` mag veld `beginGeldigheid` zien.
+Het voorbeeld hierboven kan op minstens vier manieren worden geïnterpreteerd (KEUZE MAKEN):
+### OF-OF model, inclusief
+- Een user met scope `LEVEL/A` mag alles uit de dataset `gebieden` zien. 
+- Een user met scope `LEVEL/B' mag alle velden van tabel `bouwblokken` zien. 
+- Een user met scope `LEVEL/C` mag veld `beginGeldigheid` zien.
 
-### overrule model
-TODO
+### OF-OF model, exclusief
+- Een user met scope `LEVEL/A` mag alles uit de dataset `gebieden` zien, behalve tabel `bouwblokken`. 
+- Een user met scope `LEVEL/B' mag alle velden van tabel `bouwblokken` zien, behalve `beginGeldigheid`. 
+- Een user met scope `LEVEL/C` mag veld `beginGeldigheid` zien.
+
+### EN-EN model, inclusief
+- Een user met scope `LEVEL/A` mag alles uit de dataset `gebieden` zien. 
+- Een user met scope `LEVEL/A` en LEVEL/B' mag alle velden van tabel `bouwblokken` zien. 
+- Een user met scope `LEVEL/A`, `LEVEL/B` en `LEVEL/C` mag veld `beginGeldigheid` zien.
+
+### EN-EN model, exclusief
+- Een user met scope `LEVEL/A` mag alles uit de dataset `gebieden` zien, behalve tabel `bouwblokken`. 
+- Een user met scope `LEVEL/A` en `LEVEL/B' mag alle velden van tabel `bouwblokken` zien, behalve `beginGeldigheid`. 
+- Een user met scope `LEVEL/A`, `LEVEL/B` en LEVEL/C` mag veld `beginGeldigheid` zien.
+
+Met *OF-OF* wordt dus bedoelt dat een `LEVEL/B` scope gebruikt kan worden zonder `LEVEL/A`; met *EN-EN* heb je in dit voorbeeld niets aan een `LEVEL/B` zonder ook `LEVEL/A` te hebben.
+
+Met *inclusief* wordt bedoelt dat in dit voorbeeld `LEVEL/A` ook toegang behoudt tot lagere niveaus, zoals bijv. veld `beginGeldigheid`, ook al heeft dat veld op dat niveau een andere scope.
+
+
+
+
+
+
+
+
+
+
+
 
 
 
