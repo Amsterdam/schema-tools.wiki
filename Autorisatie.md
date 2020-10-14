@@ -11,7 +11,6 @@ De autorisatie hierop is op verschillende plaatsen geïmplementeerd:
 - dso-api (een custom Django permission framework)
 - ...
 
-Een scope 
 
 In het volgende (voorbeeld) schema vindt autorisatie plaats op 3 niveaus:
 ```json
@@ -76,7 +75,7 @@ In het volgende (voorbeeld) schema vindt autorisatie plaats op 3 niveaus:
 }
 
 ```
-Scope `LEVEL/A` heeft dataset level autorisatie op `gebieden`, scope `LEVEL/B` heeft tabel level autorisatie op `bouwblokken` en scope `level/C` heeft autorisatie op veld `beginGeldigheid`.
+Scope `LEVEL/A` heeft dataset level autorisatie op `gebieden`, scope `LEVEL/B` heeft tabel level autorisatie op `bouwblokken` en scope `LEVEL/C` heeft autorisatie op veld `beginGeldigheid`.
 
 Met autorisatie wordt lees permissie bedoeld. Uitbreiding hierop kan door middel van een profile.
 
@@ -93,13 +92,13 @@ Het voorbeeld hierboven kan op minstens vier manieren worden geïnterpreteerd (K
 
 ### EN-EN model, inclusief
 - Een user met scope `LEVEL/A` mag alles uit de dataset `gebieden` zien. 
-- Een user met scope `LEVEL/A` en LEVEL/B' mag alle velden van tabel `bouwblokken` zien. 
-- Een user met scope `LEVEL/A`, `LEVEL/B` en `LEVEL/C` mag veld `beginGeldigheid` zien.
+- Een user met scopes `LEVEL/A` en `LEVEL/B` mag alle velden van tabel `bouwblokken` zien. 
+- Een user met scopes `LEVEL/A`, `LEVEL/B` en `LEVEL/C` mag veld `beginGeldigheid` zien.
 
 ### EN-EN model, exclusief
 - Een user met scope `LEVEL/A` mag alles uit de dataset `gebieden` zien, behalve tabel `bouwblokken`. 
-- Een user met scope `LEVEL/A` en `LEVEL/B' mag alle velden van tabel `bouwblokken` zien, behalve `beginGeldigheid`. 
-- Een user met scope `LEVEL/A`, `LEVEL/B` en LEVEL/C` mag veld `beginGeldigheid` zien.
+- Een user met scopes `LEVEL/A` en `LEVEL/B` mag alle velden van tabel `bouwblokken` zien, behalve `beginGeldigheid`. 
+- Een user met scopes `LEVEL/A`, `LEVEL/B` en `LEVEL/C` mag veld `beginGeldigheid` zien.
 
 Met *OF-OF* wordt dus bedoeld dat een `LEVEL/B` scope gebruikt kan worden zonder `LEVEL/A`; met *EN-EN* heb je in dit voorbeeld niets aan een `LEVEL/B` zonder ook `LEVEL/A` te hebben.
 
