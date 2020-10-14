@@ -104,6 +104,20 @@ Met *OF-OF* wordt dus bedoeld dat een `LEVEL/B` scope gebruikt kan worden zonder
 
 Met *inclusief* wordt bedoeld dat in dit voorbeeld `LEVEL/A` ook toegang behoudt tot lagere niveaus, zoals bijv. veld `beginGeldigheid`, ook al heeft dat veld op dat niveau een andere scope.
 
+## Profiles
+
+In een profile kunnen additionele permissies worden ingesteld.
+
+Mogelijke principes: 
+1) Met een profile kunnen alleen restricties worden toegevoegd; restricties uit het schema kunnen nooit worden versoepeld. Dus nooit een dataset via een profile `OPENBAAR` maken wat volgens het schema beperkt is tot een bepaalde scope. Dit is waarschijnlijk te restrictief en niet hoe het bedoeld was, maar dat hangt ook af van de keuzes voor schema autorisatie.
+2) Of andersom, dat je via een profile restricties kunt versoepelen. Bijv. het geven van write permissions. De scope moet dan wel overeenkomen, anders komen we uit op de volgende mogelijkheid:
+3) Of een *OF-OF* relatie, waarin schema en profile naast elkaar leven en beiden onafhankelijk permissies kunnen geven.
+
+Keuze 2) zou een mooie tussenvorm kunnen zijn tussen privacy technisch sterk (in het schema wordt de scope vastgelegd), en praktisch (in een profile kun je dan de permissies regelen die niet in het schema passen).
+
+ 
+
+
 
 
 
