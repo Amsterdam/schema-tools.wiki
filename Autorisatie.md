@@ -83,12 +83,12 @@ Met autorisatie wordt lees permissie bedoeld. Uitbreiding hierop kan door middel
 Het voorbeeld hierboven kan op minstens vier manieren worden geïnterpreteerd (KEUZE MAKEN):
 ### OF-OF model, inclusief
 - Een user met scope `LEVEL/A` mag alles uit de dataset `gebieden` zien. 
-- Een user met scope `LEVEL/B' mag alle velden van tabel `bouwblokken` zien. 
+- Een user met scope `LEVEL/B` mag alle velden van tabel `bouwblokken` zien. 
 - Een user met scope `LEVEL/C` mag veld `beginGeldigheid` zien.
 
 ### OF-OF model, exclusief
 - Een user met scope `LEVEL/A` mag alles uit de dataset `gebieden` zien, behalve tabel `bouwblokken`. 
-- Een user met scope `LEVEL/B' mag alle velden van tabel `bouwblokken` zien, behalve `beginGeldigheid`. 
+- Een user met scope `LEVEL/B` mag alle velden van tabel `bouwblokken` zien, behalve `beginGeldigheid`. 
 - Een user met scope `LEVEL/C` mag veld `beginGeldigheid` zien.
 
 ### EN-EN model, inclusief
