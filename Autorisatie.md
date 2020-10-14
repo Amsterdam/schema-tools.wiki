@@ -79,7 +79,7 @@ Scope `LEVEL/A` heeft dataset level autorisatie op `gebieden`, scope `LEVEL/B` h
 
 Met autorisatie wordt lees permissie bedoeld. Uitbreiding hierop kan door middel van een profile.
 
-Het voorbeeld hierboven kan op minstens vier manieren worden geïnterpreteerd (KEUZE MAKEN):
+Vier mogelijke, legitieme interpretaties zijn mogelijk:
 ### OF-OF model, inclusief
 - Een user met scope `LEVEL/A` mag alles uit de dataset `gebieden` zien. 
 - Een user met scope `LEVEL/B` mag alle velden van tabel `bouwblokken` zien. 
@@ -103,6 +103,10 @@ Het voorbeeld hierboven kan op minstens vier manieren worden geïnterpreteerd (K
 Met *OF-OF* wordt dus bedoeld dat een `LEVEL/B` scope gebruikt kan worden zonder `LEVEL/A`; met *EN-EN* heb je in dit voorbeeld niets aan een `LEVEL/B` zonder ook `LEVEL/A` te hebben.
 
 Met *inclusief* wordt bedoeld dat in dit voorbeeld `LEVEL/A` ook toegang behoudt tot lagere niveaus, zoals bijv. veld `beginGeldigheid`, ook al heeft dat veld op dat niveau een andere scope.
+
+Gekozen wordt voor het **"OF-OF model, exclusief"**.
+Volgens het meta schema mag het `auth` veld zowel een string als een list zijn. Voor het geval het `auth` veld een list zou zijn, dan zou dat geinterpreteerd moeten worden als een "OF" lijst. Dus: `"auth": ["LEVEL/X", "LEVEL/Y"]` geeft zowel scope `"LEVEL/X"` als scope `"LEVEL/Y"` toegang, maar het is niet nodig om beide scopes te bezitten.
+
 
 ## Profiles
 
