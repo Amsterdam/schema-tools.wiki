@@ -105,7 +105,8 @@ Met *OF-OF* wordt dus bedoeld dat een `LEVEL/B` scope gebruikt kan worden zonder
 Met *inclusief* wordt bedoeld dat in dit voorbeeld `LEVEL/A` ook toegang behoudt tot lagere niveaus, zoals bijv. veld `beginGeldigheid`, ook al heeft dat veld op dat niveau een andere scope.
 
 Gekozen wordt voor het **"OF-OF model, exclusief"**.
-Volgens het meta schema mag het `auth` veld zowel een string als een list zijn. Voor het geval het `auth` veld een list zou zijn, dan zou dat geinterpreteerd moeten worden als een "OF" lijst. Dus: `"auth": ["LEVEL/X", "LEVEL/Y"]` geeft zowel scope `"LEVEL/X"` als scope `"LEVEL/Y"` toegang, maar het is niet nodig om beide scopes te bezitten.
+
+Volgens het meta schema mag het `auth` veld zowel een string als een list zijn. Voor het geval het `auth` veld een list zou zijn, dan zou dat geinterpreteerd moeten worden als een "OF" lijst. Dus: `"auth": ["LEVEL/X", "LEVEL/Y"]` geeft zowel scope `"LEVEL/X"` als scope `"LEVEL/Y"` toegang, maar het is niet nodig om beide scopes te bezitten. 
 
 
 ## Profiles
