@@ -4,14 +4,14 @@ Doel van dit document is een eenduidige definitie van autorisatie binnen Amsterd
 
 Data autorisatie is altijd gekoppeld aan scopes. Een scope is een bepaalde groep gebruikers (medewerkers) met gedeelde rechten. Een gebruiker kan meerdere scopes hebben.
 
-De default scope is `OPENBAAR`, en dus in principe publiekelijk toegankelijk.
+De default scope is `"OPENBAAR"`, en dus in principe publiekelijk toegankelijk. Daar waar data niet publiek toegankelijk mag zijn, wordt een scope aangebracht door middel van een `"auth"` attribuut. Data kan expliciet openbaar worden gemaakt met `"auth" : "OPENBAAR"`.
 
-Autorisatie is op verschillende plaatsen geïmplementeerd:
-- database (postgres roles)
-- dso-api (django)
+De autorisatie hierop is op verschillende plaatsen geïmplementeerd:
+- database (aan de hand van postgres roles)
+- dso-api (een custom Django permission framework)
 - ...
 
-
+Een scope 
 
 In het volgende (voorbeeld) schema vindt autorisatie plaats op 3 niveaus:
 ```json
@@ -78,6 +78,18 @@ In het volgende (voorbeeld) schema vindt autorisatie plaats op 3 niveaus:
 ```
 Scope `LEVEL/A` heeft dataset level autorisatie op `gebieden`, scope `LEVEL/B` heeft tabel level autorisatie op `bouwblokken` en scope `level/C` heeft autorisatie op veld `beginGeldigheid`.
 
-Met autorisatie wordt lees permissie bedoeld, en vertaald zich naar
+Met autorisatie wordt lees permissie bedoeld. Uitbreiding hierop kan door middel van een profile.
+
+Het voorbeeld hierboven kan op de volgende manieren worden geïnterpreteerd (KEUZE MAKEN):
+### hierarchisch model
+`LEVEL/A` mag alles uit de dataset `gebieden` zien. `LEVEL/B' mag alle velden van tabel `bouwblokken` zien. `LEVEL/C` mag veld `beginGeldigheid` zien.
+
+### overrule model
+TODO
+
+
+
+
+
 
 
